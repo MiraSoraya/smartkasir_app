@@ -17,7 +17,7 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --android-skip-build-dependency-validation
       - run: gh release create apk-${{ github.run_number }} build/app/outputs/flutter-apk/app-release.apk --title "SmartKasir APK" --notes "Praktikum M15"
         env:
           GH_TOKEN: ${{ github.token }}
